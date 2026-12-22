@@ -144,6 +144,7 @@ describe('requireRole', () => {
  */
 
 const ATTENDEE_COOKIE = 'attendee-cookie-value';
+const oneYearFromNow = () => new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
 function mountRequest(webSessionRow: Record<string, unknown> | null, cookie = ATTENDEE_COOKIE) {
     const prisma = {
@@ -170,7 +171,7 @@ async function attendeeRow(entitlement: Record<string, unknown> = {}) {
     return {
         id: 'web-session-1',
         tokenDigest: await digestOf(ATTENDEE_COOKIE),
-        expiresAt: new Date('2036-08-09T00:00:00.000Z'),
+        expiresAt: oneYearFromNow(),
         revokedAt: null,
         staffUser: null,
         ticketEntitlement: {
@@ -179,7 +180,7 @@ async function attendeeRow(entitlement: Record<string, unknown> = {}) {
             tier: 'GLOBAL_SOUTH',
             codeLastFour: '4XZP',
             state: 'BOUND',
-            expiresAt: new Date('2027-08-05T00:00:00.000Z'),
+            expiresAt: oneYearFromNow(),
             revokedAt: null,
             ...entitlement,
         },
@@ -190,7 +191,7 @@ async function staffRow(role: string, disabledAt: Date | null = null) {
     return {
         id: 'web-session-2',
         tokenDigest: await digestOf(ATTENDEE_COOKIE),
-        expiresAt: new Date('2036-08-09T00:00:00.000Z'),
+        expiresAt: oneYearFromNow(),
         revokedAt: null,
         staffUser: { id: 'user-1', role, disabledAt },
         ticketEntitlement: null,

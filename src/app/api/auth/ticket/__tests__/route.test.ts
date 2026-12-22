@@ -18,6 +18,7 @@ const OTHER_CODE = 'HB26-ZZZZ-0000-9YQT';
 const EMAIL = 'ana@example.com';
 const NAME = 'Ana';
 const CLIENT = '203.0.113.9';
+const oneYearFromNow = () => new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
 type EntitlementRow = {
     id: string;
@@ -46,7 +47,7 @@ function ticketRow(overrides: Partial<EntitlementRow> = {}): EntitlementRow {
         accountId: null,
         accountIssuer: null,
         boundAt: null,
-        expiresAt: new Date('2027-08-05T00:00:00.000Z'),
+        expiresAt: oneYearFromNow(),
         revokedAt: null,
         ...overrides,
     };
@@ -360,7 +361,7 @@ describe('POST /api/auth/ticket', () => {
             }),
         ], [{
             tokenDigest: digestSessionToken(accountToken),
-            expiresAt: new Date('2027-08-05T00:00:00.000Z'),
+            expiresAt: oneYearFromNow(),
             accountIssuer: issuer,
             accountSubject: 'acct_opaque_123',
             accountSessionId: 'central-device-sid',
