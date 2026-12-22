@@ -24,16 +24,6 @@
           "startLine": 38
         }
       }
-    },
-    {
-      "ruleId": "time-bomb",
-      "primaryLocation": {
-        "message": "Time bomb: fails from 2027-08-05T00:00:00Z (13 tests). Postdated bomb bbfdc2d",
-        "filePath": "src/app/api/auth/ticket/__tests__/route.test.ts",
-        "textRange": {
-          "startLine": 38
-        }
-      }
     }
   ]
 }
