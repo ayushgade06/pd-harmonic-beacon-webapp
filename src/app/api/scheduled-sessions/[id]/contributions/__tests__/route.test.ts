@@ -40,7 +40,7 @@ import { GET, POST } from '../route';
 
 const SESSION_ID = '11111111-1111-4111-8111-111111111111';
 const OTHER_SESSION_ID = '22222222-2222-4222-8222-222222222222';
-const FUTURE = new Date('2027-01-01T00:00:00Z');
+const FUTURE = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
 function request(method: string, body?: unknown, searchParams?: Record<string, string>) {
     return createRequest(`/api/scheduled-sessions/${SESSION_ID}/contributions`, {
