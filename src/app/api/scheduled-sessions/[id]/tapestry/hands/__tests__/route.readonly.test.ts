@@ -51,7 +51,7 @@ vi.mock('@/lib/tapestry', () => ({
 import { GET } from '../route';
 
 const SESSION_ID = 'event-1';
-const FUTURE = new Date('2027-01-01T00:00:00Z');
+const FUTURE = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
 function attendeeRequest() {
     return createRequest('http://x', {
