@@ -18,16 +18,6 @@
     {
       "ruleId": "time-bomb",
       "primaryLocation": {
-        "message": "Time bomb: fails from 2027-01-01T00:00:00Z (16 tests). Postdated bomb bc6f389",
-        "filePath": "src/app/api/scheduled-sessions/[id]/contributions/__tests__/route.test.ts",
-        "textRange": {
-          "startLine": 38
-        }
-      }
-    },
-    {
-      "ruleId": "time-bomb",
-      "primaryLocation": {
         "message": "Time bomb: fails from 2027-08-05T00:00:00Z (13 tests). Postdated bomb bbfdc2d",
         "filePath": "src/app/api/auth/ticket/__tests__/route.test.ts",
         "textRange": {
